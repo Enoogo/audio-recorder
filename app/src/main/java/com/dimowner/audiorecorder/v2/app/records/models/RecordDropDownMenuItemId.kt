@@ -17,5 +17,5 @@
 package com.dimowner.audiorecorder.v2.app.records.models
 
 enum class RecordDropDownMenuItemId {
-    SHARE, INFORMATION, RENAME, DESCRIPTION, OPEN_WITH, SAVE_AS, DELETE
+    SHARE, WECHAT, INFORMATION, RENAME, DESCRIPTION, OPEN_WITH, SAVE_AS, DELETE
 }

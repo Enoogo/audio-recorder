@@ -16,9 +16,13 @@
 
 package com.dimowner.audiorecorder.v2.app.settings
 
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.ListItem
+import androidx.compose.ui.semantics.Role
 import android.os.Parcelable
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,11 +32,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
@@ -50,8 +49,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -75,7 +72,6 @@ import com.dimowner.audiorecorder.v2.data.model.SampleRate
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.getValue
@@ -88,23 +84,11 @@ fun SettingsItem(
     iconRes: Int,
     onClick: () -> Unit,
 ) {
-    Row(
-        modifier = Modifier
-            .wrapContentHeight()
-            .fillMaxWidth()
-            .clickable { onClick() },
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            modifier = Modifier
-                .padding(24.dp, 16.dp, 16.dp, 16.dp)
-                .wrapContentWidth()
-                .wrapContentHeight(),
-            painter = painterResource(id = iconRes),
-            contentDescription = label,
-        )
-        SettingsItemText(text = label)
-    }
+    ListItem(
+        modifier = Modifier.clickable(onClick = onClick),
+        headlineContent = { Text(label) },
+        leadingContent = { Icon(painterResource(iconRes), contentDescription = null) }
+    )
 }
 
 @Composable
@@ -115,13 +99,7 @@ fun SettingsItemText(text: String) {
             .fillMaxWidth()
             .wrapContentHeight(),
         text = text,
-        fontSize = 20.sp,
-        fontFamily = FontFamily(
-            Font(
-                DeviceFontFamilyName("sans-serif"),
-                weight = FontWeight.Light
-            )
-        ),
+        style = MaterialTheme.typography.bodyLarge,
     )
 }
 
@@ -139,45 +117,17 @@ fun SettingsItemCheckBox(
     onCheckedChange: ((Boolean) -> Unit),
     enabled: Boolean = true,
 ) {
-    val checkState = remember { mutableStateOf(checked) }
-    Row(
-        modifier = Modifier
-            .wrapContentHeight()
-            .fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            modifier = Modifier
-                .padding(24.dp, 16.dp, 16.dp, 16.dp)
-                .wrapContentWidth()
-                .wrapContentHeight(),
-            painter = painterResource(id = iconRes),
-            contentDescription = label
-        )
-        Text(
-            modifier = Modifier
-                .padding(0.dp, 12.dp, 0.dp, 12.dp)
-                .weight(1f)
-                .wrapContentHeight(),
-            text = label,
-            fontSize = 20.sp,
-            fontFamily = FontFamily(
-                Font(
-                    DeviceFontFamilyName("sans-serif"),
-                    weight = FontWeight.Light
-                )
-            ),
-        )
-        Switch(
-            checked = checkState.value,
-            onCheckedChange = {
-                checkState.value = it
-                onCheckedChange(it)
-            },
+    ListItem(
+        modifier = Modifier.toggleable(
+            value = checked,
             enabled = enabled,
-            modifier = Modifier.padding(8.dp)
-        )
-    }
+            role = Role.Switch,
+            onValueChange = onCheckedChange
+        ),
+        headlineContent = { Text(label) },
+        leadingContent = { Icon(painterResource(iconRes), contentDescription = null) },
+        trailingContent = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) }
+    )
 }
 
 @Preview(showBackground = true)
@@ -187,11 +137,10 @@ fun SettingsItemCheckBoxPreview() {
 }
 
 @Composable
-fun AppInfoView(appName: String, version: String, onClick: () -> Unit = {}) {
+fun AppInfoView(appName: String, version: String) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onClick() }
             .padding(16.dp),
     ) {
         Text(
@@ -201,13 +150,7 @@ fun AppInfoView(appName: String, version: String, onClick: () -> Unit = {}) {
             textAlign = TextAlign.Center,
             text = appName,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontSize = 20.sp,
-            fontFamily = FontFamily(
-                Font(
-                    DeviceFontFamilyName("sans-serif"),
-                    weight = FontWeight.Medium
-                )
-            ),
+            style = MaterialTheme.typography.bodyLarge,
         )
         Text(
             modifier = Modifier
@@ -398,47 +341,16 @@ fun <T: Parcelable> ChipComponent(
     onSelect: (ChipItem<T>) -> Unit,
     enabled: Boolean = true,
 ) {
-    Card(
-        modifier = modifier
-            .wrapContentSize()
-            .padding(2.dp, 0.dp),
-        shape = RoundedCornerShape(18.dp),
-        border = if (item.isSelected) {
-            BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
-        } else { null },
-        onClick = { if (enabled) onSelect(item) },
-        enabled = enabled
-    ) {
-        Row(
-            modifier = Modifier
-                .wrapContentSize()
-                .padding(if (item.isSelected) 12.dp else 25.dp, 8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            if (item.isSelected) {
-                Icon(
-                    imageVector = Icons.Default.CheckCircle,
-                    contentDescription = item.name,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier
-                        .size(26.dp)
-                        .padding(0.dp, 3.dp, 3.dp, 3.dp)
-                        .align(Alignment.CenterVertically)
-                )
-            }
-            Text(
-                modifier = Modifier
-                    .wrapContentSize()
-                    .padding(2.dp),
-                textAlign = TextAlign.Start,
-                text = item.name,
-                color = MaterialTheme.colorScheme.onSurface,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Normal
-            )
-        }
-    }
-
+    FilterChip(
+        modifier = modifier,
+        selected = item.isSelected,
+        onClick = { onSelect(item) },
+        enabled = enabled,
+        label = { Text(item.name) },
+        leadingIcon = if (item.isSelected) {
+            { Icon(painterResource(R.drawable.ic_check), null, Modifier.size(18.dp)) }
+        } else null
+    )
 }
 
 @Preview(showBackground = true)
@@ -499,26 +411,8 @@ fun <T: Parcelable> ChipsPanel(
     onSelect: (ChipItem<T>) -> Unit,
     enabled: Boolean = true,
 ) {
-    Layout(
-        modifier = modifier,
-        content = { chips.map {
-            ChipComponent(modifier = Modifier.wrapContentSize(), item = it, onSelect = onSelect, enabled = enabled) }
-        }
-    ) { measurables, constraints ->
-        // List of measured children
-        val placeables = measurables.map { measurable ->
-            // Measure each children
-            measurable.measure(constraints)
-        }
-        val totalHeight = calculatePositionsDefault(placeables, constraints.maxWidth)
-
-        // Set the size of the layout as big as it can
-        layout(constraints.maxWidth, totalHeight) {
-            calculatePositionsDefault(
-                temp = placeables,
-                constraints.maxWidth,
-            ) { placeable, x, y -> placeable.place(x, y) }
-        }
+    FlowRow(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        chips.forEach { ChipComponent(item = it, onSelect = onSelect, enabled = enabled) }
     }
 }
 
@@ -526,37 +420,6 @@ fun <T: Parcelable> ChipsPanel(
 @Composable
 fun ChipsPanelPreview() {
     ChipsPanel(Modifier.wrapContentSize(), getTestChips(), {})
-}
-
-fun calculatePositionsDefault(
-    temp: List<Placeable>,
-    viewWidth: Int,
-    onPlace: ((Placeable, x: Int, y: Int) -> Unit)? = null
-): Int {
-    var posY = 0
-    if (temp.isNotEmpty()) {
-        var posX = 0
-        val rowHeight = temp.first().measuredHeight
-        var rowCount = 0
-        rowCount++
-        if (temp.isNotEmpty()) {
-            var availableWidth = viewWidth
-            for (i in temp.indices) {
-                if (availableWidth < temp[i].measuredWidth) {
-                    rowCount++
-                    posY += rowHeight
-                    availableWidth = viewWidth
-                    posX = 0
-                }
-                onPlace?.invoke(temp[i], posX, posY)
-                val width: Int = (temp[i].measuredWidth)
-                posX += width
-                availableWidth -= width
-            }
-            posY += rowHeight
-        }
-    }
-    return posY
 }
 
 @Composable
@@ -626,13 +489,7 @@ fun DropDownSetting(
                         .fillMaxWidth()
                         .wrapContentHeight(),
                     text = text,
-                    fontSize = 20.sp,
-                    fontFamily = FontFamily(
-                        Font(
-                            DeviceFontFamilyName("sans-serif"),
-                            weight = FontWeight.Light
-                        )
-                    ),
+                    style = MaterialTheme.typography.bodyLarge,
                 )
             }
             Icon(
@@ -669,7 +526,7 @@ fun SettingsInfoDialog(openDialog: MutableState<Boolean>, message: String) {
             dialogText = buildAnnotatedString {
                 append(message)
             },
-            icon = Icons.Default.Info,
+            icon = R.drawable.ic_info,
             dismissButton = stringResource(id = R.string.btn_ok)
         )
     }
@@ -689,7 +546,7 @@ fun SettingsInfoDialog(
             },
             dialogTitle = title,
             dialogText = message,
-            icon = Icons.Default.Info,
+            icon = R.drawable.ic_info,
             dismissButton = stringResource(id = R.string.btn_got_it)
         )
     }
@@ -718,7 +575,7 @@ fun SettingsWarningDialog(openDialog: MutableState<Boolean>, message: String) {
             dialogText = buildAnnotatedString {
                 append(message)
             },
-            icon = Icons.Default.Warning,
+            icon = R.drawable.ic_warning_yellow,
             dismissButton = stringResource(id = R.string.btn_ok)
         )
     }
@@ -771,13 +628,7 @@ fun AuthorNameSettingItem(
                     .fillMaxWidth()
                     .wrapContentHeight(),
                 text = currentAuthorName,
-                fontSize = 20.sp,
-                fontFamily = FontFamily(
-                    Font(
-                        DeviceFontFamilyName("sans-serif"),
-                        weight = FontWeight.Light
-                    )
-                ),
+                style = MaterialTheme.typography.bodyLarge,
             )
         }
         IconButton(
@@ -848,77 +699,6 @@ fun AuthorNameEditDialog(
             }
         }
     }
-}
-
-@Composable
-fun LegacyAppSwitchPanel(
-    onSwitch: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .wrapContentHeight()
-            .padding(4.dp),
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                imageVector = Icons.Default.Info,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                modifier = Modifier
-                    .padding(horizontal = 12.dp)
-                    .size(28.dp),
-            )
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(end = 8.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.legacy_app),
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                )
-                Text(
-                    text = stringResource(R.string.legacy_app_subtitle),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Light,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f),
-                    modifier = Modifier.padding(top = 2.dp),
-                )
-            }
-        }
-        OutlinedButton(
-            onClick = onSwitch,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 8.dp),
-            colors = ButtonDefaults.outlinedButtonColors(
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-            ),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.6f)),
-        ) {
-            Text(
-                text = stringResource(R.string.switch_to_legacy),
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Medium,
-            )
-        }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun LegacyAppSwitchPanelPreview() {
-    LegacyAppSwitchPanel(onSwitch = {})
 }
 
 private fun getTestChips(): List<ChipItem<SampleRate>> {

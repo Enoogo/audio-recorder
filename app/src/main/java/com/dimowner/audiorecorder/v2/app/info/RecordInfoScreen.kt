@@ -220,8 +220,7 @@ private fun DescriptionEditor(
                     .clickable(onClick = { showDialog = true }),
                 text = stringResource(R.string.rec_description),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontWeight = FontWeight.Light,
-                fontSize = 18.sp,
+                style = MaterialTheme.typography.labelLarge,
             )
             Spacer(modifier = Modifier.width(4.dp))
             Icon(
@@ -241,8 +240,7 @@ private fun DescriptionEditor(
             } else {
                 MaterialTheme.colorScheme.onSurface
             },
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Normal,
+            style = MaterialTheme.typography.bodyLarge,
         )
     }
 

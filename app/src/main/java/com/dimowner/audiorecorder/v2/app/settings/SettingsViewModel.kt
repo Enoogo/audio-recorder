@@ -95,7 +95,6 @@ internal class SettingsViewModel @Inject constructor(
         return SettingsState(
             isDynamicColors = prefs.isDynamicTheme,
             isDarkTheme = prefs.isDarkTheme,
-            isAppV2 = prefs.isAppV2,
             isKeepScreenOn = prefs.isKeepScreenOn,
             isShowRenameDialog = prefs.askToRenameAfterRecordingStopped,
             isRecordingSettingEditable = true,
@@ -149,7 +148,6 @@ internal class SettingsViewModel @Inject constructor(
             appVersion = context.getString(R.string.version, AndroidUtils.getAppVersion(context)),
             maxRecordingDurationMinutes = prefs.maxRecordingDurationMills / 60000,
             recordAuthorName = prefs.recordAuthorName,
-            isLegacyAppUser = prefs.isLegacyAppUser,
             selectedAudioSource = prefs.settingAudioSource,
             audioSourceOptions = supportedAudioSources(),
         )
@@ -214,18 +212,6 @@ internal class SettingsViewModel @Inject constructor(
         if (prefs.isFirstRun) {
             prefs.confirmFirstRunExecuted()
         }
-    }
-
-    fun handleUseAppV2(value: Boolean) {
-        if (prefs.isAppV2 != value) {
-            prefs.isAppV2 = value
-            if (value) {
-                analyticsTracker.trackSwitchToAppV2()
-            } else {
-                analyticsTracker.trackSwitchToLegacyApp()
-            }
-        }
-        audioPlayer.stop()
     }
 
     fun setDarkTheme(value: Boolean) {
@@ -446,15 +432,6 @@ internal class SettingsViewModel @Inject constructor(
             is SettingsScreenAction.SetAudioSource -> setAudioSource(action.audioSource)
             is SettingsScreenAction.SetRecordAuthorName -> setRecordAuthorName(action.name)
             SettingsScreenAction.ExecuteFirstRun -> executeFirstRun()
-            is SettingsScreenAction.SetAppV2 -> handleUseAppV2(action.value)
-            SettingsScreenAction.UnlockLegacyAppSwitch -> unlockLegacyAppSwitch()
-        }
-    }
-
-    fun unlockLegacyAppSwitch() {
-        if (!prefs.isLegacyAppUser) {
-            prefs.isLegacyAppUser = true
-            _state.value = _state.value.copy(isLegacyAppUser = true)
         }
     }
 
@@ -498,7 +475,6 @@ internal class SettingsViewModel @Inject constructor(
 
 internal sealed class SettingsScreenAction {
     data object InitSettingsScreen : SettingsScreenAction()
-    data class SetAppV2(val value: Boolean) : SettingsScreenAction()
     data class SetDynamicTheme(val value: Boolean) : SettingsScreenAction()
     data class SetDarkTheme(val value: Boolean) : SettingsScreenAction()
     data class SetKeepScreenOn(val value: Boolean) : SettingsScreenAction()
@@ -514,5 +490,4 @@ internal sealed class SettingsScreenAction {
     data class SetAudioSource(val audioSource: AudioSource) : SettingsScreenAction()
     data class SetRecordAuthorName(val name: String) : SettingsScreenAction()
     data object ExecuteFirstRun : SettingsScreenAction()
-    data object UnlockLegacyAppSwitch : SettingsScreenAction()
 }

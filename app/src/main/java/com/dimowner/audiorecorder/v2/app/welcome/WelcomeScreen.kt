@@ -29,6 +29,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.foundation.background
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -37,11 +38,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.dimowner.audiorecorder.R
 import com.dimowner.audiorecorder.v2.app.components.rememberSafePainterResource
 
@@ -67,9 +66,12 @@ fun WelcomeScreen(
                     Icon(
                         modifier = Modifier
                             .padding(16.dp)
-                            .wrapContentSize()
+                            .size(104.dp)
+                            .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.extraLarge)
+                            .padding(22.dp)
                             .align(Alignment.CenterHorizontally),
                         painter = waveformPainter,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         contentDescription = stringResource(id = R.string.app_name)
                     )
                 }
@@ -79,8 +81,7 @@ fun WelcomeScreen(
                         .wrapContentSize()
                         .align(Alignment.CenterHorizontally),
                     text = stringResource(id = R.string.app_name),
-                    fontSize = 36.sp,
-                    fontWeight = FontWeight.Light,
+                    style = MaterialTheme.typography.headlineLarge,
                     textAlign = TextAlign.Center
                 )
                 Text(
@@ -88,8 +89,8 @@ fun WelcomeScreen(
                         .wrapContentSize()
                         .align(Alignment.CenterHorizontally),
                     text = stringResource(id = R.string.welcome_1),
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Light,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.size(42.dp))
@@ -102,7 +103,7 @@ fun WelcomeScreen(
                 ) {
                     Text(
                         text = stringResource(id = R.string.btn_get_started),
-                        style = MaterialTheme.typography.titleLarge,
+                        style = MaterialTheme.typography.labelLarge,
                     )
                 }
             }

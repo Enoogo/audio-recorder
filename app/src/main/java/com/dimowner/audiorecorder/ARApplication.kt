@@ -73,6 +73,8 @@ class ARApplication : Application() {
         }
 
 
+        // Keep the launcher, recording tile and widget on the same Compose stack after upgrade.
+        if (!prefs.isAppV2) prefs.isAppV2 = true
         registerAudioOutputChangeReceiver()
         registerRebootReceiver()
 

@@ -450,4 +450,5 @@
     <string name="tile_subtitle_recording">正在录音</string>
     <string name="tile_state_description_idle">录音已关闭，双击开始录音。</string>
     <string name="tile_state_description_recording">正在录音，双击停止。</string>
+    <string name="share_to_wechat">分享至微信</string>
 </resources>

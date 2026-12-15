@@ -39,6 +39,7 @@ import com.dimowner.audiorecorder.ARApplication
 import com.dimowner.audiorecorder.AppConstantsV2
 import com.dimowner.audiorecorder.AppConstantsV2.RECORDING_GRID_STEP
 import com.dimowner.audiorecorder.R
+import com.dimowner.audiorecorder.v2.app.RecordingShare
 import com.dimowner.audiorecorder.app.DecodeService
 import com.dimowner.audiorecorder.app.DecodeServiceListener
 import com.dimowner.audiorecorder.app.DownloadService
@@ -911,16 +912,17 @@ class HomeViewModel @Inject constructor(
         )
     }
 
-    fun shareActiveRecord() {
+    fun shareActiveRecord(toWeChat: Boolean) {
         viewModelScope.launch(ioDispatcher) {
             val activeRecord = recordsDataSource.getActiveRecord()
             if (activeRecord != null) {
                 withContext(mainDispatcher) {
-                    AndroidUtils.shareAudioFile(
+                    RecordingShare.single(
                         getApplication<Application>().applicationContext,
                         activeRecord.path,
                         activeRecord.name,
-                        activeRecord.format
+                        activeRecord.format,
+                        toWeChat
                     )
                 }
             }
@@ -1282,7 +1284,7 @@ class HomeViewModel @Inject constructor(
             }
             HomeScreenAction.OnStopHomeScreen -> onStop()
             is HomeScreenAction.ImportAudioFile -> importAudioFile(action.uri)
-            HomeScreenAction.ShareActiveRecord -> shareActiveRecord()
+            is HomeScreenAction.ShareActiveRecord -> shareActiveRecord(action.toWeChat)
             HomeScreenAction.ShowActiveRecordInfo -> showActiveRecordInfo()
             HomeScreenAction.OpenActiveRecordWithAnotherApp -> openActiveRecordWithAnotherApp()
             HomeScreenAction.DeleteActiveRecord -> deleteActiveRecord()
@@ -1567,7 +1569,7 @@ sealed class HomeScreenAction {
     data object LoadActiveRecordAndPlay : HomeScreenAction()
     data object OnStopHomeScreen : HomeScreenAction()
     data class ImportAudioFile(val uri: Uri) : HomeScreenAction()
-    data object ShareActiveRecord : HomeScreenAction()
+    data class ShareActiveRecord(val toWeChat: Boolean = false) : HomeScreenAction()
     data object ShowActiveRecordInfo : HomeScreenAction()
     data object OpenActiveRecordWithAnotherApp : HomeScreenAction()
     data object DeleteActiveRecord : HomeScreenAction()

@@ -63,6 +63,7 @@ import com.dimowner.audiorecorder.ARApplication;
 import com.dimowner.audiorecorder.AppConstants;
 import com.dimowner.audiorecorder.Mapper;
 import com.dimowner.audiorecorder.R;
+import com.dimowner.audiorecorder.v2.app.RecordingShare;
 import com.dimowner.audiorecorder.app.lostrecords.LostRecordsActivity;
 import com.dimowner.audiorecorder.app.lostrecords.RecordItem;
 import com.dimowner.audiorecorder.data.database.Record;
@@ -341,46 +342,11 @@ public class AndroidUtils {
 	}
 
 	public static void shareAudioFile(Context context, String sharePath, String name, String format) {
-		if (sharePath != null) {
-			Uri fileUri = FileProvider.getUriForFile(
-					context,
-					context.getApplicationContext().getPackageName() + ".app_file_provider",
-					new File(sharePath)
-			);
-			Intent share = new Intent(Intent.ACTION_SEND);
-			share.setType("audio/" + format);
-			share.putExtra(Intent.EXTRA_STREAM, fileUri);
-			share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-
-			Intent chooser = Intent.createChooser(share, context.getResources().getString(R.string.share_record, name));
-			chooser.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-			context.startActivity(chooser);
-		} else {
-			Timber.e("There no record selected!");
-			Toast.makeText(context, R.string.please_select_record_to_share, Toast.LENGTH_LONG).show();
-		}
+		RecordingShare.single(context, sharePath, name, format);
 	}
 
 	public static void shareAudioFiles(Context context, List<String> list) {
-		Intent intent = new Intent();
-		intent.setAction(Intent.ACTION_SEND_MULTIPLE);
-		intent.setType("audio/*");
-		intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-
-		ArrayList<Uri> files = new ArrayList<>();
-		for(String path : list) {
-			Uri uri = FileProvider.getUriForFile(
-					context,
-					context.getApplicationContext().getPackageName() + ".app_file_provider",
-					new File(path)
-			);
-			files.add(uri);
-		}
-		intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, files);
-		String text = context.getResources().getQuantityString(R.plurals.share_records_count, list.size(), list.size());
-		Intent chooser = Intent.createChooser(intent, text);
-		chooser.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-		context.startActivity(chooser);
+		RecordingShare.multiple(context, list);
 	}
 
 	public static void openAudioFile(Context context, String sharePath, String name) {

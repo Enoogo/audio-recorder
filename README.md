@@ -1,12 +1,8 @@
-<p align="center">
-  <img src="docs/img/hero.png" alt="Audio Recorder 快捷设置磁贴版" width="100%">
-</p>
-
-<h1 align="center">Audio Recorder · 快捷设置磁贴版</h1>
+<h1 align="center">Audio Recorder AR · 2.6.0</h1>
 
 <p align="center">
   基于 <a href="https://github.com/Dimowner/AudioRecorder">Dimowner/AudioRecorder</a> <b>v2.5.0</b> 的定制分支<br>
-  新增快捷设置（Quick Settings）磁贴：<b>点一下开始录音，再点一下停止</b>
+  <a href="https://github.com/Enoogo/audio-recorder/releases/download/2.6.0/AudioRecorder-ar-2.6.0.apk">下载 2.6.0 APK</a> · Material 3 · 微信分享 · 快捷设置磁贴
 </p>
 
 <p align="center">
@@ -33,32 +29,29 @@
 
 ## 这一版新增了什么
 
+- **分享至微信**。在首页或录音列表点单条录音的「⋮」。当前用户下的微信支持文件分享时，菜单会显示「分享至微信」。点击后在微信中选择收件人。
+- **系统分享**。「分享」保留系统分享面板，并提供音频和通用文件两种匹配方式。多选时会为每个附件提供临时只读权限。某些微信版本仅支持单个文件，此时请逐条分享。
+- **Material Design 3**。录音控制区、播放进度条、录音列表、设置与对话框统一使用 Compose Material 3，支持浅色、深色和 Android 12 以上的动态配色。升级后统一使用新版界面，移除了隐藏的旧版界面切换入口。
+- **Material Symbols Rounded**。界面、启动图标、通知、小部件和磁贴使用同一套图标。
+
+### 快捷设置磁贴
+
 | 能力 | 说明 |
 | --- | --- |
 | **一键录音磁贴** | 下拉快捷设置，点一下磁贴立即开始录音，再点一下停止并保存 |
-| **图标沿用 App Logo** | 磁贴图标是 Launcher 图标的单色版本：实心圆形徽章 + 挖空麦克风；录音中切换为同款徽章 + 停止符号 |
+| **状态图标** | 空闲时显示麦克风，录音时显示停止符号 |
 | **完全复用 App 设置** | 录音仍由 App 自己的录音服务创建，格式、采样率、码率、声道、音源、命名规则、存储目录全部取自 App 内设置，磁贴不做任何覆盖 |
 | **可与原版共存** | 包名改为 `com.enoogo.ar`，桌面名称显示为 **Audio Recorder AR**，官方版（`com.dimowner.audiorecorder`）可以同时安装，互不影响 |
 | **状态实时同步** | 无论录音是从磁贴、桌面小部件、通知栏还是 App 内发起的，磁贴图标与文字都会同步更新 |
 | **锁屏也能用** | 透明入口 Activity 声明了 `showWhenLocked`，锁屏状态下点磁贴同样可以开始录音 |
 
-其余功能（录音、播放、波形、回收站、系统音频录制、命名格式等）与官方 v2.5.0 完全一致，未做其他改动。
-
-## 界面示意
-
-<p align="center">
-  <img src="docs/img/tile-states.png" alt="磁贴的两种状态" width="100%">
-</p>
-
-<p align="center"><i>左：未录音，磁贴标题为「录音」；右：录音中，磁贴高亮、图标变为停止符号、标题为「停止」。</i></p>
-
 ## 安装
 
 > 目标设备：Pixel 9a（Android 15 / 16）。理论支持 Android 8.0（API 26）及以上。
 
-1. **安装 APK**：把 `AudioRecorder-ar-2.5.0.apk` 传到手机，点击安装；系统提示「未知来源」时允许本次安装。
+1. **安装 APK**：把 `AudioRecorder-ar-2.6.0.apk` 传到手机，点击安装；系统提示「未知来源」时允许本次安装。
    装好后桌面上会出现 **Audio Recorder AR**（与原版同名图标不同名，方便区分）。
-   APK 使用仓库自带的 debug 签名，与官方版签名不同，但因为包名不同，两者可以共存。
+   本版沿用 2.5.0 的包名和签名，可直接覆盖安装。请勿先卸载，以免丢失私有目录内的录音。
 2. **先打开一次 App**：完成初始化设置（录音格式、存储位置等）。这些设置就是磁贴录音时使用的配置。
    > 如果你需要「系统音频」录音，第一次请先在 App 内录一次，按提示授予屏幕录制权限；磁贴录制系统音频时同样会弹出该授权框。
 3. **添加磁贴**：
@@ -110,10 +103,11 @@
 
 | 文件 | 说明 |
 | --- | --- |
+| `app/src/main/java/com/dimowner/audiorecorder/v2/app/RecordingShare.kt` | 共享文件 URI、音频类型映射、微信和系统分享 |
 | `app/src/main/java/com/dimowner/audiorecorder/app/tile/RecordTileService.kt` | 磁贴服务：点击分发、图标/文案更新、状态订阅 |
 | `app/src/main/java/com/dimowner/audiorecorder/app/tile/RecordingTileState.kt` | 进程内录音状态总线 |
-| `app/src/main/res/drawable/ic_tile_rec.xml` | 磁贴图标（空闲）：圆形徽章 + 挖空麦克风 |
-| `app/src/main/res/drawable/ic_tile_stop.xml` | 磁贴图标（录音中）：圆形徽章 + 停止符号 |
+| `app/src/main/res/drawable/ic_tile_rec.xml` | 磁贴图标（空闲）：Material Symbols Rounded · mic |
+| `app/src/main/res/drawable/ic_tile_stop.xml` | 磁贴图标（录音中）：Material Symbols Rounded · stop_circle |
 | `docs/img/*.png` | 本文档使用的示意图 |
 
 修改：
@@ -124,14 +118,14 @@
 | `app/src/main/java/.../v2/audio/AudioRecordingService.kt` | 新增 `stopService(context)`；开始录音、`stopForegroundService()`、`onDestroy()` 时写入 `RecordingTileState` |
 | `app/src/main/java/.../app/RecordingService.java` | 新增 `stopService(context)`；开始/停止/销毁时写入 `RecordingTileState`；补充 `onDestroy()` |
 | `app/src/main/res/values/strings.xml`、`values-zh/strings.xml` | 磁贴标题、副标题、无障碍描述（中英文） |
-| `app/build.gradle.kts` | `applicationId` 改为 `com.enoogo.ar`（debug 版为 `com.enoogo.ar.debug`），`versionName` 改为 `2.5.0-ar1` |
+| `app/build.gradle.kts` | `applicationId` 改为 `com.enoogo.ar`（debug 版为 `com.enoogo.ar.debug`），`versionName` 改为 `2.6.0-ar1` |
 | `settings.gradle.kts` | 移除 `foojay-resolver-convention` 插件（它只为按需下载 JDK，本地已有 JDK 时无必要，且该插件需要访问 Gradle 插件门户） |
 
 ## 从源码构建
 
 环境要求：
 
-- JDK 17 或更高（本项目在 JDK 20 下构建通过）
+- 构建 APK 需要 JDK 17 或更高版本。运行 Android 17（API 37）的 Robolectric 测试需要 JDK 21 或更高版本。
 - Android SDK：**Platform 37**、**Build-Tools 36.0.0 / 37.0.0**
 - Gradle 使用仓库自带的 wrapper（9.7.1）
 
@@ -171,9 +165,11 @@ beforeSettings { settings ->
 - **磁贴标题长度**：Android 10 起磁贴支持副标题；Android 8.x / 9 只显示图标与清单中的默认标题「录音」。
 - **与官方版数据不互通**：包名不同意味着两者是独立应用，录音文件、设置、数据库各自独立。想迁移历史录音，可在 App 内用「导入」功能。
 - **系统音频录音**：需要每次会话的屏幕录制授权（Android 系统限制），磁贴会代为弹出授权框；取消授权则不会录音。
-- **APK 签名**：debug 签名，仅用于自用与测试，不能上架应用商店。
+- **APK 签名**。仓库中的调试密钥是公开的，签名本身无法证明来源。请从本仓库的 Release 下载，并核对发布页中的 SHA-256。
 
 ## 许可与致谢
+
+- 图标取自 Google [Material Symbols Rounded](https://developers.google.com/fonts/docs/material_symbols)，采用 Apache License 2.0。项目将 SVG 转为 Android 矢量资源并调整尺寸、色彩和方向。
 
 - 本项目基于 [Dimowner/AudioRecorder](https://github.com/Dimowner/AudioRecorder) v2.5.0，遵循 **Apache License 2.0**，见 [LICENCE](LICENCE)。
 - 原始英文 README 保留在 [README-upstream.md](README-upstream.md)。

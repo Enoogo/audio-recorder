@@ -1,22 +1,9 @@
+<!-- Google Material Symbols Rounded · drive_file_rename_outline · Apache 2.0 · adapted for Android -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp"
-    android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-  <path
-      android:fillColor="#FFFFFF"
-      android:pathData="M20,2L4,2c-1.1,0 -2,0.9 -2,2v18l4,-4h14c1.1,0 2,-0.9 2,-2L22,4c0,-1.1 -0.9,-2 -2,-2zM19,16L6,16l-2,2L4,5c0,-0.55 0.45,-1 1,-1h14c0.55,0 1,0.45 1,1v10c0,0.55 -0.45,1 -1,1z"/>
-  <group
-      android:pivotX="12"
-      android:pivotY="12"
-      android:scaleX="0.72"
-      android:scaleY="0.72"
-      android:translateY="-2">
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M11,18h2v-2h-2v2z"/>
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z"/>
-  </group>
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="960" android:viewportHeight="960">
+    <group android:translateY="960">
+        <path android:fillColor="#FFFFFF"
+            android:pathData="m400-120 160-160h240q33 0 56.5 23.5T880-200q0 33-23.5 56.5T800-120H400Zm-240-80h57l391-391-57-57-391 391v57Zm-80 40v-97q0-16 6-30.5t17-25.5l505-504q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T777-647L273-143q-11 11-25.5 17t-30.5 6h-97q-17 0-28.5-11.5T80-160Zm640-544-56-56 56 56Zm-141 85-28-29 57 57-29-28Z" />
+    </group>
 </vector>

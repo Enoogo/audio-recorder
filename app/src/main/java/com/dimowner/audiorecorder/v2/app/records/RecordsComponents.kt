@@ -33,16 +33,12 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.ui.draw.clip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -102,7 +98,7 @@ fun RecordsTopBar(
                 .align(Alignment.CenterVertically),
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                painter = painterResource(R.drawable.ic_arrow_back),
                 contentDescription = stringResource(R.string.navigate_back),
                 modifier = Modifier.size(24.dp)
             )
@@ -112,13 +108,7 @@ fun RecordsTopBar(
             Text(
                 text = title,
                 color = MaterialTheme.colorScheme.onSurface,
-                fontSize = 22.sp,
-                fontFamily = FontFamily(
-                    Font(
-                        DeviceFontFamilyName("sans-serif"),
-                        weight = FontWeight.Light
-                    )
-                ),
+                style = MaterialTheme.typography.titleLarge,
             )
             Text(
                 modifier = Modifier
@@ -213,13 +203,7 @@ fun ScrollableRecordsTopBar(
                         .wrapContentHeight(),
                     text = title,
                     color = MaterialTheme.colorScheme.onSurface,
-                    fontSize = 22.sp,
-                    fontFamily = FontFamily(
-                        Font(
-                            DeviceFontFamilyName("sans-serif"),
-                            weight = FontWeight.Light
-                        )
-                    ),
+                    style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Light,
                 )
                 Text(
@@ -244,7 +228,7 @@ fun ScrollableRecordsTopBar(
                 onClick = onBackPressed,
             ) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    painter = painterResource(R.drawable.ic_arrow_back),
                     contentDescription = stringResource(R.string.navigate_back),
                     modifier = Modifier.size(24.dp)
                 )
@@ -307,7 +291,7 @@ fun ScrollableRecordsTopBar(
         scrollBehavior = scrollBehavior,
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.surface,
-            scrolledContainerColor = MaterialTheme.colorScheme.surface,
+            scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
         )
     )
 }
@@ -360,13 +344,7 @@ fun RecordsSearchTopBar(
                     Text(
                         text = stringResource(id = R.string.search_records_hint),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 20.sp,
-                        fontFamily = FontFamily(
-                            Font(
-                                DeviceFontFamilyName("sans-serif"),
-                                weight = FontWeight.Light
-                            )
-                        ),
+                        style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Light,
                     )
                 },
@@ -386,7 +364,7 @@ fun RecordsSearchTopBar(
         navigationIcon = {
             IconButton(onClick = onCloseSearch) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    painter = painterResource(R.drawable.ic_arrow_back),
                     contentDescription = stringResource(R.string.search_close),
                     modifier = Modifier.size(24.dp)
                 )
@@ -396,7 +374,7 @@ fun RecordsSearchTopBar(
             if (query.isNotEmpty()) {
                 IconButton(onClick = { onQueryChange("") }) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        painter = painterResource(R.drawable.ic_round_close),
                         contentDescription = stringResource(R.string.search_clear),
                         modifier = Modifier.size(24.dp)
                     )
@@ -405,7 +383,7 @@ fun RecordsSearchTopBar(
         },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.surface,
-            scrolledContainerColor = MaterialTheme.colorScheme.surface,
+            scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
         )
     )
 }
@@ -446,13 +424,7 @@ fun MultiSelectTopBar(
             Text(
                 text = stringResource(R.string.items_selected, selectedItemsCount),
                 color = MaterialTheme.colorScheme.onSurface,
-                fontSize = 22.sp,
-                fontFamily = FontFamily(
-                    Font(
-                        DeviceFontFamilyName("sans-serif"),
-                        weight = FontWeight.Light
-                    )
-                ),
+                style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Light,
             )
         },
@@ -461,7 +433,7 @@ fun MultiSelectTopBar(
                 onClick = onCancelClick,
             ) {
                 Icon(
-                    imageVector = Icons.Default.Close,
+                    painter = painterResource(R.drawable.ic_round_close),
                     contentDescription = stringResource(R.string.btn_cancel),
                     modifier = Modifier.size(24.dp)
                 )
@@ -505,7 +477,7 @@ fun MultiSelectTopBar(
         },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.surface,
-            scrolledContainerColor = MaterialTheme.colorScheme.surface,
+            scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
         )
     )
 }
@@ -537,16 +509,14 @@ fun RecordListItemView(
     val expanded = remember { mutableStateOf(false) }
 
     Column(
-        modifier = modifier
+        modifier = modifier.padding(horizontal = 12.dp, vertical = 3.dp)
     ) {
         Row(
             modifier = Modifier
+                .clip(MaterialTheme.shapes.medium)
                 .background(
-                    color = if (isSelected) {
-                        MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
-                    } else {
-                        Color.Transparent
-                    }
+                    if (isSelected) MaterialTheme.colorScheme.secondaryContainer
+                    else MaterialTheme.colorScheme.surfaceContainerLow
                 )
                 .combinedClickable(
                     onClick = { onClickItem() },
@@ -567,7 +537,6 @@ fun RecordListItemView(
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    fontSize = 19.sp,
                     modifier = Modifier
                         .fillMaxWidth()
                         .wrapContentHeight(),
@@ -581,14 +550,12 @@ fun RecordListItemView(
                         text = duration,
                         color = MaterialTheme.colorScheme.primary,
                         style = MaterialTheme.typography.bodySmall,
-                        fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                     )
                     Text(
                         text = details,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodySmall,
-                        fontSize = 13.sp,
                         fontFamily = FontFamily(
                             Font(
                                 DeviceFontFamilyName("sans-serif"),
@@ -610,7 +577,6 @@ fun RecordListItemView(
                         text = description,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodySmall,
-                        fontSize = 13.sp,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier
@@ -624,7 +590,7 @@ fun RecordListItemView(
             // Bookmark button
             IconButton(
                 onClick = { onClickBookmark(!isBookmarked) },
-                modifier = Modifier.size(width = 36.dp, height = 42.dp),
+                modifier = Modifier.size(48.dp),
             ) {
                 Icon(
                     painter = if (isBookmarked) {
@@ -652,10 +618,10 @@ fun RecordListItemView(
                     )
                     IconButton(
                         onClick = { expanded.value = !expanded.value },
-                        modifier = Modifier.size(width = 36.dp, height = 42.dp),
+                        modifier = Modifier.size(48.dp),
                     ) {
                         Icon(
-                            imageVector = Icons.Default.MoreVert,
+                            painter = painterResource(R.drawable.ic_more_vert),
                             contentDescription = stringResource(id = androidx.compose.ui.R.string.dropdown_menu),
                             modifier = Modifier.size(20.dp),
                         )
@@ -665,9 +631,6 @@ fun RecordListItemView(
                 Spacer(modifier = Modifier.width(40.dp))
             }
         }
-        HorizontalDivider(
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
-        )
     }
 }
 
@@ -732,7 +695,7 @@ fun MultiSelectMenu(
                 .align(Alignment.CenterVertically),
         ) {
             Icon(
-                imageVector = Icons.Default.Close,
+                painter = painterResource(R.drawable.ic_round_close),
                 contentDescription = stringResource(R.string.btn_cancel),
                 modifier = Modifier.size(24.dp)
             )
@@ -741,13 +704,7 @@ fun MultiSelectMenu(
         Text(
             text = stringResource(R.string.items_selected, selectedItemsCount),
             color = MaterialTheme.colorScheme.onSurface,
-            fontSize = 22.sp,
-            fontFamily = FontFamily(
-                Font(
-                    DeviceFontFamilyName("sans-serif"),
-                    weight = FontWeight.Light
-                )
-            ),
+            style = MaterialTheme.typography.titleLarge,
         )
 
         Spacer(modifier = Modifier.weight(1f))

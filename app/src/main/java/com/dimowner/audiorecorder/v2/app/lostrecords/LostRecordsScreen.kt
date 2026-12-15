@@ -141,7 +141,7 @@ internal fun LostRecordsScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(1.dp)
-                                    .background(color = MaterialTheme.colorScheme.inverseOnSurface)
+                                    .background(color = MaterialTheme.colorScheme.surfaceContainer)
                             )
                         }
                         items(uiState.records) { record ->

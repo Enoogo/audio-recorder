@@ -234,5 +234,5 @@ fun copyFile(fileToCopy: FileDescriptor, newFile: File): Boolean {
 }
 
 fun isFileExists(path: String): Boolean {
-    return File(path).exists()
+    return path.isNotEmpty() && File(path).exists()
 }

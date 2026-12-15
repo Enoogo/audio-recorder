@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.dimowner.audiorecorder.R
+import com.dimowner.audiorecorder.v2.app.RecordingShare
 import com.dimowner.audiorecorder.app.DownloadService
 import com.dimowner.audiorecorder.audio.player.PlayerContractNew
 import com.dimowner.audiorecorder.audio.player.PlayerContractNew.PlayerCallback
@@ -446,17 +447,18 @@ internal class RecordsViewModel @Inject constructor(
         }
     }
 
-    fun shareRecord(recordId: Long) {
+    fun shareRecord(recordId: Long, toWeChat: Boolean) {
         multiSelectCancel()
         viewModelScope.launch(ioDispatcher) {
             val record = recordsDataSource.getRecord(recordId)
             if (record != null) {
                 withContext(mainDispatcher) {
-                    AndroidUtils.shareAudioFile(
+                    RecordingShare.single(
                         getApplication<Application>().applicationContext,
                         record.path,
                         record.name,
-                        record.format
+                        record.format,
+                        toWeChat
                     )
                 }
             }
@@ -757,7 +759,7 @@ internal class RecordsViewModel @Inject constructor(
             RecordsScreenAction.PlayNextRecord -> playNextRecord()
             RecordsScreenAction.PlayPreviousRecord -> playPreviousRecord()
             is RecordsScreenAction.OnItemSelect -> onItemSelect(action.record)
-            is RecordsScreenAction.ShareRecord -> shareRecord(action.recordId)
+            is RecordsScreenAction.ShareRecord -> shareRecord(action.recordId, action.toWeChat)
             is RecordsScreenAction.ShowRecordInfo -> showRecordInfo(action.recordId)
             is RecordsScreenAction.OnRenameRecordRequest -> onRenameRecordRequest(action.record)
             is RecordsScreenAction.OpenRecordWithAnotherApp -> openRecordWithAnotherApp(action.recordId)
@@ -1047,7 +1049,7 @@ internal sealed class RecordsScreenAction {
     data object BookmarkActiveRecord : RecordsScreenAction()
     data object PlayNextRecord : RecordsScreenAction()
     data object PlayPreviousRecord : RecordsScreenAction()
-    data class ShareRecord(val recordId: Long) : RecordsScreenAction()
+    data class ShareRecord(val recordId: Long, val toWeChat: Boolean = false) : RecordsScreenAction()
     data class ShowRecordInfo(val recordId: Long) : RecordsScreenAction()
     data class OnRenameRecordRequest(val record: RecordListItem) : RecordsScreenAction()
     data class OpenRecordWithAnotherApp(val recordId: Long) : RecordsScreenAction()

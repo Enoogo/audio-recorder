@@ -17,7 +17,6 @@
 package com.dimowner.audiorecorder.v2.app
 
 import android.Manifest
-import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.os.Build
@@ -34,7 +33,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
-import com.dimowner.audiorecorder.app.main.MainActivity
 import com.dimowner.audiorecorder.v2.app.home.HomeViewModel
 import com.dimowner.audiorecorder.v2.data.PrefsV2
 import com.dimowner.audiorecorder.v2.navigation.RecorderNavigationGraph
@@ -96,11 +94,6 @@ class HomeActivity: ComponentActivity() {
             coroutineScope,
             viewModel,
             isFirstRun = prefs.isFirstRun,
-            onSwitchToLegacyApp = {
-                val intent = Intent(this, MainActivity::class.java)
-                startActivity(intent)
-                finish()
-            },
             onCheckNotificationPermission = { checkNotificationPermission() }
         )
     }

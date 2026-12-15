@@ -19,61 +19,6 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 
-private val DarkColorScheme = darkColorScheme(
-    primary = BlueGray700,
-    secondary = Color.Red,
-    tertiary = Pink80,
-    background = BlueGray700,
-    onPrimary = Pink500,
-    primaryContainer = Purple500,
-    onPrimaryContainer = DeepPurple500,
-    inversePrimary = Blue500,
-    onSecondary = Teal500,
-    secondaryContainer = Green500,
-    onSecondaryContainer = YellowA700,
-    onTertiary = Amber800,
-    tertiaryContainer = DeepOrange500,
-    onTertiaryContainer = Brown500,
-    onBackground = Pink500,
-    surface = Purple500,
-    onSurface = DeepPurple500,
-    surfaceVariant = Blue500,
-    onSurfaceVariant = Teal500,
-    surfaceTint = Green500,
-    inverseSurface = YellowA700,
-    inverseOnSurface = Amber800,
-    error = DeepOrange500,
-    onError = Brown500,
-    errorContainer = Pink500,
-    onErrorContainer = Purple500,
-    outline = DeepPurple500,
-    outlineVariant = Blue500,
-    scrim = Teal500,
-    surfaceBright = Green500,
-    surfaceContainer = YellowA700,
-    surfaceContainerHigh = Amber800,
-    surfaceContainerHighest = DeepOrange500,
-    surfaceContainerLow = Brown500,
-    surfaceContainerLowest = Pink500,
-    surfaceDim = Purple500,
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40,
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
-)
-
 // Material 3 color schemes
 private val LightColors = lightColorScheme(
     primary = md_theme_light_primary,
@@ -105,6 +50,13 @@ private val LightColors = lightColorScheme(
     surfaceTint = md_theme_light_surfaceTint,
     outlineVariant = md_theme_light_outlineVariant,
     scrim = md_theme_light_scrim,
+    surfaceDim = md_theme_light_surfaceDim,
+    surfaceBright = md_theme_light_surfaceBright,
+    surfaceContainerLowest = md_theme_light_surfaceContainerLowest,
+    surfaceContainerLow = md_theme_light_surfaceContainerLow,
+    surfaceContainer = md_theme_light_surfaceContainer,
+    surfaceContainerHigh = md_theme_light_surfaceContainerHigh,
+    surfaceContainerHighest = md_theme_light_surfaceContainerHighest,
 )
 
 private val DarkColors = darkColorScheme(
@@ -137,6 +89,13 @@ private val DarkColors = darkColorScheme(
     surfaceTint = md_theme_dark_surfaceTint,
     outlineVariant = md_theme_dark_outlineVariant,
     scrim = md_theme_dark_scrim,
+    surfaceDim = md_theme_dark_surfaceDim,
+    surfaceBright = md_theme_dark_surfaceBright,
+    surfaceContainerLowest = md_theme_dark_surfaceContainerLowest,
+    surfaceContainerLow = md_theme_dark_surfaceContainerLow,
+    surfaceContainer = md_theme_dark_surfaceContainer,
+    surfaceContainerHigh = md_theme_dark_surfaceContainerHigh,
+    surfaceContainerHighest = md_theme_dark_surfaceContainerHighest,
 )
 
 @Composable

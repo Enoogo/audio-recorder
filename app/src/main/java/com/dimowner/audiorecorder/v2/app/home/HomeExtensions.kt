@@ -25,6 +25,10 @@ fun getHomeDroDownMenuItems(): List<DropDownMenuItem<HomeDropDownMenuItemId>> {
             HomeDropDownMenuItemId.SHARE -> DropDownMenuItem(
                 id = it, textResId = R.string.share, imageResId = R.drawable.ic_share
             )
+            HomeDropDownMenuItemId.WECHAT -> DropDownMenuItem(
+                id = it, textResId = R.string.share_to_wechat, imageResId = R.drawable.ic_chat_bubble,
+                requiresWeChat = true
+            )
             HomeDropDownMenuItemId.INFORMATION -> DropDownMenuItem(
                 id = it, textResId = R.string.info, imageResId = R.drawable.ic_info
             )

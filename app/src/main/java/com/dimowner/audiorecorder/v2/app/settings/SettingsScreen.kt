@@ -18,7 +18,6 @@ package com.dimowner.audiorecorder.v2.app.settings
 
 import android.os.Build
 import android.text.format.Formatter
-import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -46,7 +45,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -93,7 +91,6 @@ internal fun SettingsScreen(
     val infoTextAnnotated = remember { mutableStateOf<AnnotatedString?>(null) }
     val warningText = remember { mutableStateOf("") }
 
-    val appInfoTapCount = remember { mutableIntStateOf(0) }
 
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
@@ -268,29 +265,7 @@ internal fun SettingsScreen(
                         "${formatAvailableRecordingTime(uiState.availableSpaceMills, LocalResources.current)} (${Formatter.formatShortFileSize(context, uiState.availableSpaceBytes)})"
                     )
                 )
-                if (uiState.isLegacyAppUser) {
-                    Spacer(modifier = Modifier.size(8.dp))
-                    LegacyAppSwitchPanel(
-                        onSwitch = { onAction(SettingsScreenAction.SetAppV2(false)) }
-                    )
-                }
-                AppInfoView(uiState.appName, uiState.appVersion) {
-                    //Click 10 times to show 'Switch to Legacy App' button
-                    if (!uiState.isLegacyAppUser) {
-                        appInfoTapCount.intValue++
-                        val count = appInfoTapCount.intValue
-                        when {
-                            count >= 10 -> {
-                                onAction(SettingsScreenAction.UnlockLegacyAppSwitch)
-                                appInfoTapCount.intValue = 0
-                            }
-                            count >= 5 -> {
-                                val remaining = 10 - count
-                                Toast.makeText(context, "$remaining", Toast.LENGTH_SHORT).show()
-                            }
-                        }
-                    }
-                }
+                AppInfoView(uiState.appName, uiState.appVersion)
                 Spacer(modifier = Modifier.size(8.dp))
             }
             if (openInfoDialog.value) {
@@ -475,7 +450,6 @@ fun SettingsScreenPreview() {
     SettingsScreen({}, {}, {}, uiState = SettingsState(
         isDynamicColors = true,
         isDarkTheme = false,
-        isAppV2 = false,
         isKeepScreenOn = false,
         isShowRenameDialog = true,
         isRecordingSettingEditable = true,
@@ -512,6 +486,5 @@ fun SettingsScreenPreview() {
         appVersion = "1.0.0",
         maxRecordingDurationMinutes = 120,
         recordAuthorName = "Author name",
-        isLegacyAppUser = true,
     ), {})
 }

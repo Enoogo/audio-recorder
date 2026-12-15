@@ -507,4 +507,5 @@
 	<string name="tile_subtitle_recording">Recording</string>
 	<string name="tile_state_description_idle">Recording is off. Double tap to start recording.</string>
 	<string name="tile_state_description_recording">Recording in progress. Double tap to stop.</string>
+    <string name="share_to_wechat">Share to WeChat</string>
 </resources>

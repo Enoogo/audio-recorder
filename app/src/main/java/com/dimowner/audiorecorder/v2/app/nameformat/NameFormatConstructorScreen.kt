@@ -36,9 +36,6 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -79,6 +76,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import kotlin.math.roundToInt
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.res.painterResource
 import com.dimowner.audiorecorder.R
 import com.dimowner.audiorecorder.v2.app.ScrollableTitleBar
 import com.dimowner.audiorecorder.v2.app.components.MAX_CONTENT_WIDTH_NARROW
@@ -321,7 +319,7 @@ private fun ReorderableTokenFlow(
                 label = { Text(text = token.chipLabel()) },
                 trailingIcon = {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        painter = painterResource(R.drawable.ic_round_close),
                         contentDescription = stringResource(R.string.name_format_remove_element),
                         modifier = Modifier.size(18.dp),
                     )
@@ -396,7 +394,7 @@ private fun AddTokenChip(label: String, onClick: () -> Unit) {
         label = { Text(text = label) },
         leadingIcon = {
             Icon(
-                imageVector = Icons.Default.Add,
+                painter = painterResource(R.drawable.ic_add),
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )

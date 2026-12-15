@@ -31,6 +31,10 @@ fun getRecordsDroDownMenuItems(): List<DropDownMenuItem<RecordDropDownMenuItemId
             RecordDropDownMenuItemId.SHARE -> DropDownMenuItem(
                 id = it, textResId = R.string.share, imageResId = R.drawable.ic_share
             )
+            RecordDropDownMenuItemId.WECHAT -> DropDownMenuItem(
+                id = it, textResId = R.string.share_to_wechat, imageResId = R.drawable.ic_chat_bubble,
+                requiresWeChat = true
+            )
             RecordDropDownMenuItemId.INFORMATION -> DropDownMenuItem(
                 id = it, textResId = R.string.info, imageResId = R.drawable.ic_info
             )

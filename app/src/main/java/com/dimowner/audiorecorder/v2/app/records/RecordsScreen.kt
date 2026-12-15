@@ -423,6 +423,9 @@ internal fun RecordsScreen(
                                                 onAction(RecordsScreenAction.ShareRecord(record.recordId))
                                             }
 
+                                            RecordDropDownMenuItemId.WECHAT -> {
+                                                onAction(RecordsScreenAction.ShareRecord(record.recordId, toWeChat = true))
+                                            }
                                             RecordDropDownMenuItemId.INFORMATION -> {
                                                 onAction(RecordsScreenAction.ShowRecordInfo(record.recordId))
                                             }

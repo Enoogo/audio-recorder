@@ -8,7 +8,7 @@ plugins {
 }
 
 jacoco {
-    toolVersion = "0.8.12"
+    toolVersion = "0.8.14"
 }
 
 android {
@@ -19,8 +19,8 @@ android {
         applicationId = "com.enoogo.ar"
         minSdk = 26
         targetSdk = 37
-        versionCode = 951
-        versionName = "2.5.0-ar1"
+        versionCode = 952
+        versionName = "2.6.0-ar1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -99,9 +99,6 @@ android {
         unitTests {
             // Required for Robolectric to access Android resources
             isIncludeAndroidResources = true
-            all {
-                it.ignoreFailures = true
-            }
         }
     }
 }
@@ -302,7 +299,6 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.hilt.navigation.compose)
-    implementation(libs.androidx.compose.material.icons.extended)
 
     testImplementation(libs.junit)
     testImplementation(libs.androidx.junit.ktx)

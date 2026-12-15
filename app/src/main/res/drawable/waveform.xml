@@ -1,37 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  Waveform mark: 12 round-capped bars (3 repetitions of a 2r/6r/12r/18r pattern),
-  vertically centred, bar width 2r and gap 2r.
-
-  Converted from the former drawable-{h,x,xx,xxx}hdpi/waveform.png rasters, whose
-  geometry was measured off the 600x246 xxxhdpi asset, hence the 600x246 viewport,
-  where one viewport unit equals one xxxhdpi pixel. Fitted shape matches the original
-  raster coverage with IoU 0.979.
-
-  Kept as a vector so the mark has no density-qualified configs: it always ships in
-  the base APK and stays resolvable on every device configuration. Resolving it from
-  a density split that wasn't installed used to crash Compose's painterResource.
-
-  fillColor is white because every consumer either tints it (Icon tint / ColorFilter)
-  or draws it on a dark surface; don't change it without checking all call sites.
--->
+<!-- Google Material Symbols Rounded · graphic_eq · Apache 2.0 · adapted for Android -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="150dp"
-    android:height="61.5dp"
-    android:viewportWidth="600"
-    android:viewportHeight="246">
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M4.61,123 a12.8,12.8 0 0 1 25.6,0 a12.8,12.8 0 0 1 -25.6,0 Z
-              M55.99,97.4 a12.8,12.8 0 0 1 25.6,0 L81.59,148.6 a12.8,12.8 0 0 1 -25.6,0 Z
-              M107.37,59 a12.8,12.8 0 0 1 25.6,0 L132.97,187 a12.8,12.8 0 0 1 -25.6,0 Z
-              M158.75,20.6 a12.8,12.8 0 0 1 25.6,0 L184.35,225.4 a12.8,12.8 0 0 1 -25.6,0 Z
-              M210.13,123 a12.8,12.8 0 0 1 25.6,0 a12.8,12.8 0 0 1 -25.6,0 Z
-              M261.51,97.4 a12.8,12.8 0 0 1 25.6,0 L287.11,148.6 a12.8,12.8 0 0 1 -25.6,0 Z
-              M312.89,59 a12.8,12.8 0 0 1 25.6,0 L338.49,187 a12.8,12.8 0 0 1 -25.6,0 Z
-              M364.27,20.6 a12.8,12.8 0 0 1 25.6,0 L389.87,225.4 a12.8,12.8 0 0 1 -25.6,0 Z
-              M415.65,123 a12.8,12.8 0 0 1 25.6,0 a12.8,12.8 0 0 1 -25.6,0 Z
-              M467.03,97.4 a12.8,12.8 0 0 1 25.6,0 L492.63,148.6 a12.8,12.8 0 0 1 -25.6,0 Z
-              M518.41,59 a12.8,12.8 0 0 1 25.6,0 L544.01,187 a12.8,12.8 0 0 1 -25.6,0 Z
-              M569.79,20.6 a12.8,12.8 0 0 1 25.6,0 L595.39,225.4 a12.8,12.8 0 0 1 -25.6,0 Z" />
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="960" android:viewportHeight="960">
+    <group android:translateY="960">
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M280-280v-400q0-17 11.5-28.5T320-720q17 0 28.5 11.5T360-680v400q0 17-11.5 28.5T320-240q-17 0-28.5-11.5T280-280Zm160 160v-720q0-17 11.5-28.5T480-880q17 0 28.5 11.5T520-840v720q0 17-11.5 28.5T480-80q-17 0-28.5-11.5T440-120ZM120-440v-80q0-17 11.5-28.5T160-560q17 0 28.5 11.5T200-520v80q0 17-11.5 28.5T160-400q-17 0-28.5-11.5T120-440Zm480 160v-400q0-17 11.5-28.5T640-720q17 0 28.5 11.5T680-680v400q0 17-11.5 28.5T640-240q-17 0-28.5-11.5T600-280Zm160-160v-80q0-17 11.5-28.5T800-560q17 0 28.5 11.5T840-520v80q0 17-11.5 28.5T800-400q-17 0-28.5-11.5T760-440Z" />
+    </group>
 </vector>

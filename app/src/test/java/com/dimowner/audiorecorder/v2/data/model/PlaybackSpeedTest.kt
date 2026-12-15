@@ -36,9 +36,19 @@ class PlaybackSpeedTest {
      */
     @Test
     fun `formatValue uses arabic-indic digits in an arabic locale`() {
-        val locale = Locale.forLanguageTag("ar")
+        // The default numbering system for bare "ar" varies by JDK/CLDR version.
+        val locale = Locale.forLanguageTag("ar-u-nu-arab")
         assertEquals("٠٫٥", PlaybackSpeed.X0_5.formatValue(locale))
         assertEquals("٢", PlaybackSpeed.X2.formatValue(locale))
+        assertEquals(
+            String.format(locale, "%02d:%02d", 1, 51).take(1),
+            PlaybackSpeed.X0_5.formatValue(locale).take(1)
+        )
+    }
+
+    @Test
+    fun `speed and duration use the same default digits for Arabic`() {
+        val locale = Locale.forLanguageTag("ar")
         assertEquals(
             String.format(locale, "%02d:%02d", 1, 51).take(1),
             PlaybackSpeed.X0_5.formatValue(locale).take(1)

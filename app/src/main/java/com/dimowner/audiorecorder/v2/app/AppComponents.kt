@@ -17,10 +17,8 @@
 package com.dimowner.audiorecorder.v2.app
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -38,10 +36,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -66,15 +61,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.DeviceFontFamilyName
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.LineBreak
@@ -170,6 +161,7 @@ fun InfoCardPreview() {
     InfoCard("This is information card to provide some info")
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TitleBar(
     title: String,
@@ -177,60 +169,7 @@ fun TitleBar(
     actionButtonText: String = "",
     onActionClick: (() -> Unit)? = null
 ) {
-//    val localFocusManager = LocalFocusManager.current
-    Row(
-        modifier = Modifier
-            .height(60.dp)
-            .fillMaxWidth()
-            .padding(0.dp, 4.dp, 0.dp, 0.dp)
-            .background(color = MaterialTheme.colorScheme.surface),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Start
-    ) {
-        IconButton(
-            onClick = onBackPressed,
-            modifier = Modifier
-                .padding(8.dp)
-                .align(Alignment.CenterVertically),
-        ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = stringResource(R.string.navigate_back),
-                modifier = Modifier.size(24.dp)
-            )
-        }
-        Text(
-            text = title,
-            color = MaterialTheme.colorScheme.onSurface,
-            fontSize = 24.sp,
-            fontFamily = FontFamily(
-                Font(
-                    DeviceFontFamilyName("sans-serif"),
-                    weight = FontWeight.Light
-                )
-            ),
-        )
-        Spacer(modifier = Modifier.weight(1f))
-        if (onActionClick != null) {
-            Button(
-                modifier = Modifier
-                    .padding(8.dp)
-                    .wrapContentSize(),
-                onClick = { onActionClick() }
-            ) {
-                Text(
-                    text = actionButtonText,
-                    fontSize = 16.sp,
-                )
-            }
-        }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun TitleBarPreview() {
-    TitleBar("Title bar", {}, "BtnText", {})
+    ScrollableTitleBar(title, onBackPressed, null, actionButtonText, onActionClick)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -238,59 +177,25 @@ fun TitleBarPreview() {
 fun ScrollableTitleBar(
     title: String,
     onBackPressed: () -> Unit,
-    scrollBehavior: TopAppBarScrollBehavior,
+    scrollBehavior: TopAppBarScrollBehavior?,
     actionButtonText: String = "",
     onActionClick: (() -> Unit)? = null
 ) {
     TopAppBar(
-        title = {
-            Text(
-                text = title,
-                color = MaterialTheme.colorScheme.onSurface,
-                fontSize = 24.sp,
-                fontFamily = FontFamily(
-                    Font(
-                        DeviceFontFamilyName("sans-serif"),
-                        weight = FontWeight.Light
-                    )
-                ),
-                fontWeight = FontWeight.Light,
-            )
-        },
+        title = { Text(title, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
         navigationIcon = {
-            IconButton(
-                onClick = onBackPressed,
-                modifier = Modifier
-                    .size(58.dp, 54.dp)
-                    .padding(8.dp, 0.dp, 0.dp, 0.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.navigate_back),
-                    modifier = Modifier.size(24.dp)
-                )
+            IconButton(onClick = onBackPressed) {
+                Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.navigate_back))
             }
         },
         actions = {
             if (onActionClick != null) {
-                Button(
-                    modifier = Modifier
-                        .padding(8.dp)
-                        .wrapContentSize(),
-                    onClick = { onActionClick() }
-                ) {
-                    Text(
-                        text = actionButtonText,
-                        fontSize = 16.sp,
-                    )
-                }
+                TextButton(onClick = onActionClick) { Text(actionButtonText) }
             }
         },
-        scrollBehavior = scrollBehavior,
-        colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.surface,
-            scrolledContainerColor = MaterialTheme.colorScheme.surface,
-        )
+        windowInsets = if (scrollBehavior == null) androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0)
+                       else TopAppBarDefaults.windowInsets,
+        scrollBehavior = scrollBehavior
     )
 }
 
@@ -390,7 +295,7 @@ fun InfoAlertDialog(
     onConfirmation: () -> Unit,
     dialogTitle: String,
     dialogText: AnnotatedString,
-    icon: ImageVector,
+    @androidx.annotation.DrawableRes icon: Int,
     dismissButton: String,
 ) {
     AlertDialog(
@@ -400,7 +305,7 @@ fun InfoAlertDialog(
             ) {
                 Icon(
                     modifier = Modifier.padding(0.dp, 0.dp, 16.dp, 0.dp),
-                    imageVector = icon,
+                    painter = painterResource(icon),
                     contentDescription = dialogTitle
                 )
                 Text(text = dialogTitle)
@@ -851,34 +756,11 @@ fun DropDownMenuItem(
     iconRes: Int,
     onClick: () -> Unit,
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .wrapContentHeight()
-            .clickable { onClick() },
-    ) {
-        Icon(
-            modifier = Modifier
-                .padding(16.dp)
-                .wrapContentWidth()
-                .wrapContentHeight(),
-            painter = painterResource(id = iconRes),
-            contentDescription = text,
-        )
-        Text(
-            modifier = Modifier
-                .padding(0.dp, 16.dp, 16.dp, 16.dp)
-                .wrapContentSize(),
-            text = text,
-            fontSize = 18.sp,
-            fontFamily = FontFamily(
-                Font(
-                    DeviceFontFamilyName("sans-serif"),
-                    weight = FontWeight.Light
-                )
-            ),
-        )
-    }
+    DropdownMenuItem(
+        text = { Text(text) },
+        leadingIcon = { Icon(painterResource(iconRes), null, Modifier.size(24.dp)) },
+        onClick = onClick
+    )
 }
 
 @Preview(showBackground = true)
@@ -898,20 +780,21 @@ fun <T> RecordsDropDownMenu(
         expanded = expanded.value,
         onDismissRequest = { expanded.value = false }
     ) {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val weChatAvailable = remember(context, items) {
+            items.any { it.requiresWeChat } && RecordingShare.canShareToWeChat(context.packageManager)
+        }
         items.forEach { item ->
-            DropdownMenuItem(
-                onClick = {},
-                text = {
-                    DropDownMenuItem(
-                        text = stringResource(id = item.textResId),
-                        iconRes = item.imageResId,
-                        onClick = {
-                            onItemClick(item.id)
-                            expanded.value = false
-                        }
-                    )
-                }
-            )
+            if (!item.requiresWeChat || weChatAvailable) {
+                DropDownMenuItem(
+                    text = stringResource(item.textResId),
+                    iconRes = item.imageResId,
+                    onClick = {
+                        expanded.value = false
+                        onItemClick(item.id)
+                    }
+                )
+            }
         }
     }
 }
@@ -968,6 +851,7 @@ fun SaveAsDialogPreview() {
 data class DropDownMenuItem<T>(
     val id: T,
     val textResId: Int,
-    val imageResId: Int
+    val imageResId: Int,
+    val requiresWeChat: Boolean = false
 )
 

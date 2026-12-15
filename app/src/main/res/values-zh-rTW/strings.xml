@@ -477,4 +477,5 @@
     <string name="name_format_preset_date_iso8601">日期 ISO 8601</string>
     <string name="name_format_preset_date_long">日期 (長)</string>
     <string name="name_format_preset_custom">自訂</string>
+    <string name="share_to_wechat">分享至微信</string>
 </resources>

@@ -71,6 +71,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.flowWithLifecycle
+import androidx.compose.ui.res.painterResource
 import com.dimowner.audiorecorder.R
 import com.dimowner.audiorecorder.util.TimeUtils
 import com.dimowner.audiorecorder.v2.app.ComposableLifecycle
@@ -285,9 +286,12 @@ internal fun HomeScreen(
             onHomeMenuItemClick = {
                 when (it) {
                     HomeDropDownMenuItemId.SHARE -> {
-                        onAction(HomeScreenAction.ShareActiveRecord)
+                        onAction(HomeScreenAction.ShareActiveRecord())
                     }
 
+                    HomeDropDownMenuItemId.WECHAT -> {
+                        onAction(HomeScreenAction.ShareActiveRecord(toWeChat = true))
+                    }
                     HomeDropDownMenuItemId.INFORMATION -> {
                         onAction(HomeScreenAction.ShowActiveRecordInfo)
                     }
@@ -394,7 +398,7 @@ internal fun HomeScreen(
                     Image(
                         painter = waveformPainter,
                         contentDescription = stringResource(R.string.app_name),
-                        modifier = Modifier.wrapContentSize(),
+                        modifier = Modifier.size(112.dp),
                         colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary)
                     )
                 }
@@ -616,7 +620,7 @@ internal fun HomeScreen(
 //                        },
 //                        dialogTitle = stringResource(id = R.string.local_storage_info_title),
 //                        dialogText = AnnotatedString(stringResource(id = R.string.local_storage_info_message)),
-//                        icon = Icons.Default.Info,
+//                        icon = R.drawable.ic_info,
 //                        dismissButton = stringResource(id = R.string.btn_got_it)
 //                    )
 //                }

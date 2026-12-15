@@ -39,7 +39,6 @@ import com.dimowner.audiorecorder.v2.app.lostrecords.LostRecordsViewModel
 import com.dimowner.audiorecorder.v2.app.records.RecordsScreen
 import com.dimowner.audiorecorder.v2.app.records.RecordsViewModel
 import com.dimowner.audiorecorder.v2.app.settings.SettingsScreen
-import com.dimowner.audiorecorder.v2.app.settings.SettingsScreenAction
 import com.dimowner.audiorecorder.v2.app.settings.SettingsViewModel
 import com.dimowner.audiorecorder.v2.app.settings.WelcomeSetupSettingsScreen
 import com.dimowner.audiorecorder.v2.app.welcome.WelcomeScreen
@@ -76,7 +75,6 @@ fun RecorderNavigationGraph(
     coroutineScope: CoroutineScope,
     homeViewModel: HomeViewModel,
     isFirstRun: Boolean,
-    onSwitchToLegacyApp: () -> Unit,
     onCheckNotificationPermission: () -> Unit = {},
 ) {
     val navController = rememberNavController()
@@ -175,9 +173,6 @@ fun RecorderNavigationGraph(
                 }, uiState = settingsViewModel.state.value,
                 onAction = {
                     settingsViewModel.onAction(it)
-                    if (it is SettingsScreenAction.SetAppV2) {
-                        onSwitchToLegacyApp()
-                    }
                 }
             )
         }
