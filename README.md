@@ -174,3 +174,11 @@ beforeSettings { settings ->
 - 本项目基于 [Dimowner/AudioRecorder](https://github.com/Dimowner/AudioRecorder) v2.5.0，遵循 **Apache License 2.0**，见 [LICENCE](LICENCE)。
 - 原始英文 README 保留在 [README-upstream.md](README-upstream.md)。
 - 感谢 Dmytro Ponomarenko 及所有贡献者做出这样一款干净、无广告的开源录音机。
+
+## ⭐ Star History
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Enoogo/audio-recorder/reposcope/assets/reposcope/star-history-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Enoogo/audio-recorder/reposcope/assets/reposcope/star-history.svg" />
+  <img alt="Star History Chart" src="https://raw.githubusercontent.com/Enoogo/audio-recorder/reposcope/assets/reposcope/star-history.svg" />
+</picture>
