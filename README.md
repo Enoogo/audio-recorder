@@ -178,7 +178,7 @@ beforeSettings { settings ->
 ## ⭐ Star History
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Enoogo/audio-recorder/reposcope/assets/reposcope/star-history-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Enoogo/audio-recorder/reposcope/assets/reposcope/star-history.svg" />
-  <img alt="Star History Chart" src="https://raw.githubusercontent.com/Enoogo/audio-recorder/reposcope/assets/reposcope/star-history.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Enoogo/star-history/data/data/audio-recorder/star-history-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Enoogo/star-history/data/data/audio-recorder/star-history.svg" />
+  <img alt="Star History Chart" src="https://raw.githubusercontent.com/Enoogo/star-history/data/data/audio-recorder/star-history.svg" />
 </picture>
